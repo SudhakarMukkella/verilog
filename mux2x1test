@@ -1,0 +1,56 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000017658a47e90 .scope module, "tb" "tb" 2 1;
+ .timescale 0 0;
+v0000017658a62840_0 .var "a", 0 0;
+v0000017658adb840_0 .var "b", 0 0;
+v0000017658adb8e0_0 .var "s", 0 0;
+v0000017658adb980_0 .net "y", 0 0, L_0000017658adba20;  1 drivers
+S_0000017658a624d0 .scope module, "uut" "mux2x1" 2 4, 3 1 0, S_0000017658a47e90;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "y";
+L_0000017658a628e0 .functor NOT 1, v0000017658adb8e0_0, C4<0>, C4<0>, C4<0>;
+v0000017658a48020_0 .net *"_ivl_0", 0 0, L_0000017658a628e0;  1 drivers
+v0000017658a96210_0 .net "a", 0 0, v0000017658a62840_0;  1 drivers
+v0000017658a62660_0 .net "b", 0 0, v0000017658adb840_0;  1 drivers
+v0000017658a62700_0 .net "s", 0 0, v0000017658adb8e0_0;  1 drivers
+v0000017658a627a0_0 .net "y", 0 0, L_0000017658adba20;  alias, 1 drivers
+L_0000017658adba20 .functor MUXZ 1, v0000017658adb840_0, v0000017658a62840_0, L_0000017658a628e0, C4<>;
+    .scope S_0000017658a47e90;
+T_0 ;
+    %vpi_call 2 6 "$dumpfile", "mux2x1.vcd" {0 0 0};
+    %vpi_call 2 7 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000017658a47e90 {0 0 0};
+    %vpi_call 2 8 "$monitor", "a=%b,b=%b,s=%b,y=%b", v0000017658a62840_0, v0000017658adb840_0, v0000017658adb8e0_0, v0000017658adb980_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000017658a62840_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000017658adb840_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000017658adb8e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000017658a62840_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000017658adb840_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000017658adb8e0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 14 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "mux2x1_tb.v";
+    "mux2x1.v";
